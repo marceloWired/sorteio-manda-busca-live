@@ -1,0 +1,23 @@
+# Dependências
+node_modules/
+
+# Saída do build (o .exe vai em Releases, não no git)
+dist/
+.build/
+*.exe
+*.blob
+
+# Logs
+*.log
+npm-debug.log*
+
+# Ambiente / segredos
+.env
+.env.*
+
+# Lixo do sistema / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

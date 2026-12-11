@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANDA BUSCA — Sorteio Live</title>
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Símbolos: pipas e ícones de plataforma -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pipaRosa" viewBox="-10 -10 120 280" overflow="visible">
+      <path class="tail" d="M50 120 C 30 150, 70 175, 50 205 S 35 245, 52 270" fill="none" stroke="#111" stroke-width="2.5"/>
+      <g class="bows">
+        <path d="M42 150 L58 160 L58 150 L42 160 Z" fill="#ff3ea5" stroke="#111" stroke-width="2"/>
+        <path d="M44 190 L60 200 L60 190 L44 200 Z" fill="#111"/>
+        <path d="M38 232 L54 242 L54 232 L38 242 Z" fill="#ff3ea5" stroke="#111" stroke-width="2"/>
+      </g>
+      <polygon points="50,0 0,42 50,42" fill="#111"/>
+      <polygon points="50,0 100,42 50,42" fill="#ff3ea5"/>
+      <polygon points="0,42 50,120 50,42" fill="#ff3ea5"/>
+      <polygon points="100,42 50,120 50,42" fill="#111"/>
+      <polygon points="50,0 100,42 50,120 0,42" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M50 0 V120 M0 42 H100" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    </symbol>
+    <symbol id="pipaAmarela" viewBox="-10 -10 120 280" overflow="visible">
+      <path class="tail" d="M50 120 C 70 150, 30 175, 50 205 S 65 245, 48 270" fill="none" stroke="#111" stroke-width="2.5"/>
+      <g class="bows">
+        <path d="M42 150 L58 160 L58 150 L42 160 Z" fill="#ffd400" stroke="#111" stroke-width="2"/>
+        <path d="M40 190 L56 200 L56 190 L40 200 Z" fill="#111"/>
+        <path d="M46 232 L62 242 L62 232 L46 242 Z" fill="#ffd400" stroke="#111" stroke-width="2"/>
+      </g>
+      <polygon points="50,0 0,42 50,42" fill="#ffd400"/>
+      <polygon points="50,0 100,42 50,42" fill="#111"/>
+      <polygon points="0,42 50,120 50,42" fill="#111"/>
+      <polygon points="100,42 50,120 50,42" fill="#ffd400"/>
+      <polygon points="50,0 100,42 50,120 0,42" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M50 0 V120 M0 42 H100" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    </symbol>
+    <symbol id="pipaVermelha" viewBox="-10 -10 120 280" overflow="visible">
+      <path class="tail" d="M50 120 C 30 150, 70 175, 50 205 S 35 245, 52 270" fill="none" stroke="#111" stroke-width="2.5"/>
+      <g class="bows">
+        <path d="M42 150 L58 160 L58 150 L42 160 Z" fill="#ff7a00" stroke="#111" stroke-width="2"/>
+        <path d="M44 195 L60 205 L60 195 L44 205 Z" fill="#e8202a" stroke="#111" stroke-width="2"/>
+      </g>
+      <polygon points="50,0 100,42 50,120 0,42" fill="#e8202a"/>
+      <polygon points="50,0 75,21 50,42 25,21" fill="#ff7a00"/>
+      <polygon points="50,0 100,42 50,120 0,42" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M50 0 V120 M0 42 H100" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    </symbol>
+    <!-- Marcas genéricas (não são logotipos oficiais) -->
+    <symbol id="icoTiktok" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
+      <path d="M13.2 5v9.2a2.6 2.6 0 1 1-2.6-2.6" fill="none" stroke="#25f4ee" stroke-width="2.4" stroke-linecap="round" transform="translate(-.8 -.6)"/>
+      <path d="M13.2 5v9.2a2.6 2.6 0 1 1-2.6-2.6" fill="none" stroke="#fe2c55" stroke-width="2.4" stroke-linecap="round" transform="translate(.8 .6)"/>
+      <path d="M13.2 5v9.2a2.6 2.6 0 1 1-2.6-2.6M13.2 5c.4 2 1.8 3.3 3.8 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icoYoutube" viewBox="0 0 24 24">
+      <rect x="1" y="4" width="22" height="16" rx="5" fill="#ff1f1f" stroke="#111" stroke-width="1.4"/>
+      <path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Cenário -->
+<div id="sky" aria-hidden="true">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <div class="cloud c4"></div>
+  <div class="cloud c5"></div>
+  <div class="cloud c6"></div>
+
+  <div class="kite k1"><span class="string"></span><svg><use href="#pipaRosa"/></svg></div>
+  <div class="kite k2"><span class="string"></span><svg><use href="#pipaAmarela"/></svg></div>
+  <div class="kite k3"><span class="string"></span><svg><use href="#pipaVermelha"/></svg></div>
+  <div class="kite k4"><span class="string"></span><svg><use href="#pipaAmarela"/></svg></div>
+
+  <svg class="roofs" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice">
+    <path class="wire" d="M0 70 Q 180 110 380 62 Q 600 118 860 70 Q 1100 120 1380 66 Q 1500 95 1600 80" />
+    <path class="wire" d="M0 84 Q 180 124 380 76 Q 600 132 860 84 Q 1100 134 1380 80 Q 1500 108 1600 94" />
+    <rect class="pole" x="376" y="50" width="9" height="170"/>
+    <rect class="pole" x="350" y="60" width="62" height="7"/>
+    <rect class="pole" x="1376" y="56" width="9" height="164"/>
+    <rect class="pole" x="1350" y="64" width="62" height="7"/>
+    <g class="bld">
+      <rect x="0" y="130" width="120" height="90"/>
+      <rect x="110" y="105" width="95" height="115"/>
+      <rect x="200" y="140" width="140" height="80"/>
+      <rect x="330" y="118" width="85" height="102"/>
+      <rect x="410" y="95" width="120" height="125"/>
+      <rect x="525" y="135" width="100" height="85"/>
+      <rect x="620" y="112" width="130" height="108"/>
+      <rect x="745" y="145" width="90" height="75"/>
+      <rect x="830" y="100" width="110" height="120"/>
+      <rect x="935" y="128" width="125" height="92"/>
+      <rect x="1055" y="108" width="95" height="112"/>
+      <rect x="1145" y="140" width="120" height="80"/>
+      <rect x="1260" y="98" width="105" height="122"/>
+      <rect x="1360" y="125" width="130" height="95"/>
+      <rect x="1485" y="110" width="115" height="110"/>
+      <rect x="440" y="80" width="4" height="15"/><rect x="470" y="80" width="4" height="15"/><rect x="500" y="80" width="4" height="15"/>
+      <rect x="1290" y="84" width="4" height="14"/><rect x="1330" y="84" width="4" height="14"/>
+    </g>
+    <g class="tank">
+      <path d="M640 112 v-22 q0-8 8-8 h44 q8 0 8 8 v22 z"/>
+      <path d="M1080 108 v-18 q0-7 7-7 h36 q7 0 7 7 v18 z"/>
+      <path d="M140 105 v-16 q0-6 6-6 h30 q6 0 6 6 v16 z"/>
+    </g>
+    <g class="win">
+      <rect x="25" y="150" width="14" height="12"/><rect x="70" y="170" width="14" height="12"/>
+      <rect x="135" y="130" width="14" height="12"/><rect x="230" y="160" width="14" height="12"/>
+      <rect x="290" y="175" width="14" height="12"/><rect x="440" y="125" width="14" height="12"/>
+      <rect x="495" y="160" width="14" height="12"/><rect x="560" y="155" width="14" height="12"/>
+      <rect x="650" y="140" width="14" height="12"/><rect x="710" y="170" width="14" height="12"/>
+      <rect x="860" y="130" width="14" height="12"/><rect x="900" y="165" width="14" height="12"/>
+      <rect x="970" y="150" width="14" height="12"/><rect x="1080" y="140" width="14" height="12"/>
+      <rect x="1180" y="165" width="14" height="12"/><rect x="1290" y="130" width="14" height="12"/>
+      <rect x="1400" y="150" width="14" height="12"/><rect x="1520" y="140" width="14" height="12"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Barra superior -->
+<header id="topbar">
+  <img src="logo.webp" class="top-logo" alt="MANDA BUSCA">
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" data-screen="screenSetup">Configuração</button>
+    <button type="button" class="tab" data-screen="screenEntries">Inscrições <span id="tabCount" class="tab-count">0</span></button>
+    <button type="button" class="tab" data-screen="screenResults" id="tabResults" disabled>Ganhadores <span id="tabUnread" class="tab-count hot hidden">0</span></button>
+  </nav>
+  <div class="pills">
+    <span id="simBadge" class="sim-badge hidden" title="Modo simulação ligado: o chat é falso">SIMULAÇÃO</span>
+    <span class="pill" id="pill-tiktok" data-state="idle"><svg class="pico"><use href="#icoTiktok"/></svg><i class="dot"></i><span class="ptxt">desconectado</span></span>
+    <span class="pill" id="pill-youtube" data-state="idle"><svg class="pico"><use href="#icoYoutube"/></svg><i class="dot"></i><span class="ptxt">desconectado</span></span>
+  </div>
+  <button id="btnMute" class="icon-btn" type="button" title="Som (M)" aria-label="Ligar/desligar som" aria-pressed="false"></button>
+  <button id="btnFullscreen" class="icon-btn" type="button" title="Tela cheia (F)" aria-label="Alternar tela cheia">
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<!-- 1. Configuração -->
+<main id="screenSetup" class="screen active">
+  <div class="panel setup-panel">
+    <h1 class="outline-title"><span class="t-grad" data-text="CONFIGURAÇÃO">CONFIGURAÇÃO</span></h1>
+
+    <section class="conn-row" data-platform="tiktok">
+      <label class="conn-label" for="inTiktok"><svg class="pico big"><use href="#icoTiktok"/></svg>TikTok</label>
+      <input id="inTiktok" class="field" type="text" placeholder="@usuario do streamer" autocomplete="off" spellcheck="false">
+      <button type="button" class="btn btn-yellow btn-conn" data-platform="tiktok">Conectar</button>
+      <div class="conn-status" id="status-tiktok" data-state="idle"><i class="dot"></i><span>Desconectado</span></div>
+    </section>
+
+    <section class="conn-row" data-platform="youtube">
+      <label class="conn-label" for="inYoutube"><svg class="pico big"><use href="#icoYoutube"/></svg>YouTube</label>
+      <input id="inYoutube" class="field" type="text" placeholder="link da live, ID do vídeo ou @canal" autocomplete="off" spellcheck="false">
+      <button type="button" class="btn btn-yellow btn-conn" data-platform="youtube">Conectar</button>
+      <div class="conn-status" id="status-youtube" data-state="idle"><i class="dot"></i><span>Desconectado</span></div>
+    </section>
+
+    <div class="setup-grid">
+      <div class="fieldset">
+        <label class="lbl" for="inKeyword">Palavra-chave</label>
+        <input id="inKeyword" class="field field-kw" type="text" placeholder="!sorteio" autocomplete="off" spellcheck="false" aria-describedby="kwError">
+        <p id="kwError" class="kw-error hidden" role="alert">Digite a palavra-chave antes de iniciar o sorteio (por exemplo: !sorteio).</p>
+        <div class="radios" role="radiogroup" aria-label="Como comparar">
+          <label><input type="radio" name="matchMode" value="equals" checked> Mensagem <b>igual</b> à palavra</label>
+          <label><input type="radio" name="matchMode" value="contains"> Mensagem <b>contém</b> a palavra</label>
+        </div>
+        <p class="hint">Não diferencia maiúsculas/minúsculas nem acentos, e ignora espaços nas pontas.</p>
+      </div>
+      <div class="fieldset">
+        <label class="lbl" for="inIgnore">Ignorar contas</label>
+        <textarea id="inIgnore" class="field" rows="4" placeholder="uma por linha: @seu_usuario, nome do canal, bots…" spellcheck="false"></textarea>
+        <p class="hint">Compara com o @, o nome e o ID. Use para tirar a sua própria conta e bots.</p>
+      </div>
+    </div>
+
+    <details class="adv">
+      <summary>Avançado</summary>
+      <div class="adv-body">
+        <label class="switch">
+          <input type="checkbox" id="inSimulation">
+          <span class="slider"></span>
+          <span><b>Modo simulação</b> — gera chat falso de TikTok e YouTube para testar sem live (desconecta as plataformas ao mudar).</span>
+        </label>
+        <label class="lbl small" for="inSignKey">Chave da API Euler Stream (opcional, só TikTok)</label>
+        <input id="inSignKey" class="field" type="password" placeholder="deixe vazio para usar o plano grátis" autocomplete="off" spellcheck="false">
+        <p class="hint" id="appInfo"></p>
+      </div>
+    </details>
+
+    <button id="btnGoEntries" class="btn-big" type="button">INICIAR SORTEIO ➜</button>
+  </div>
+</main>
+
+<!-- 2. Inscrições -->
+<section id="screenEntries" class="screen">
+  <div class="entries-main">
+    <div class="entries-head">
+      <div class="counter-box">
+        <span id="entryCount" class="big-count">0</span>
+        <span class="counter-lbl">participantes</span>
+      </div>
+      <div class="kw-box">
+        <span class="kw-call">Digite no chat</span>
+        <span id="kwShow" class="kw-show"></span>
+        <span id="openState" class="open-state closed">INSCRIÇÕES FECHADAS</span>
+      </div>
+      <button id="btnToggleOpen" class="btn btn-open" type="button">ABRIR INSCRIÇÕES</button>
+    </div>
+
+    <div id="noConnWarn" class="warn-bar hidden" role="alert"></div>
+
+    <div class="entries-tools">
+      <input id="inSearch" class="field small" type="search" placeholder="Buscar participante…" autocomplete="off" spellcheck="false">
+      <form id="formManual" class="manual" autocomplete="off">
+        <input id="inManualName" class="field small" type="text" placeholder="Nome (adicionar à mão)" maxlength="60">
+        <select id="inManualPlatform" class="field small">
+          <option value="tiktok">TikTok</option>
+          <option value="youtube">YouTube</option>
+        </select>
+        <button type="submit" class="btn btn-white btn-sm">Adicionar</button>
+      </form>
+      <button id="btnClear" type="button" class="btn btn-ghost btn-sm">Limpar lista</button>
+    </div>
+
+    <div id="cards" class="cards">
+      <div id="cardsEmpty" class="cards-empty">Ninguém inscrito ainda. Peça para o chat digitar a palavra-chave!</div>
+    </div>
+
+    <div class="draw-bar">
+      <div class="qty-row">
+        <label for="qty">Ganhadores</label>
+        <div class="stepper">
+          <button type="button" id="qtyMinus" aria-label="Diminuir">−</button>
+          <input type="number" id="qty" min="1" value="1" inputmode="numeric">
+          <button type="button" id="qtyPlus" aria-label="Aumentar">+</button>
+        </div>
+      </div>
+      <button id="btnDraw" class="btn-big" type="button" disabled>SORTEAR</button>
+    </div>
+  </div>
+
+  <aside class="feed-panel">
+    <h3>Chat ao vivo</h3>
+    <ul id="chatFeed" class="chat-feed"></ul>
+  </aside>
+</section>
+
+<!-- 3. Suspense -->
+<section id="screenDraw" class="screen" aria-live="polite">
+  <div class="rays"></div>
+  <div id="countdown" class="countdown"></div>
+  <div class="reel"><div id="reelName">…</div></div>
+  <div id="burst" class="burst">
+    <span class="t-white" data-text="MANDA">MANDA</span>
+    <span class="t-grad" data-text="BUSCA!">BUSCA!</span>
+  </div>
+  <div class="divers">
+    <svg class="diver d1"><use href="#pipaRosa"/></svg>
+    <svg class="diver d2"><use href="#pipaAmarela"/></svg>
+    <svg class="diver d3"><use href="#pipaVermelha"/></svg>
+  </div>
+</section>
+
+<!-- 4. Resultado -->
+<section id="screenResults" class="screen">
+  <header class="res-head">
+    <h2 class="outline-title"><span class="t-grad" data-text="GANHADORES">GANHADORES</span></h2>
+    <span id="resCount" class="res-count"></span>
+    <span id="resHint" class="res-hint">Clique num ganhador para ver as mensagens dele</span>
+  </header>
+  <div id="grid" class="grid"></div>
+  <footer class="res-actions">
+    <button id="btnSkip" class="btn btn-ghost" type="button">Mostrar todos ⏭</button>
+    <button id="btnFeed" class="btn btn-white hidden" type="button">Feed dos ganhadores <span id="feedUnread" class="tab-count hot hidden">0</span></button>
+    <button id="btnExport" class="btn btn-yellow hidden" type="button">EXPORTAR</button>
+    <span id="againBox" class="again-box hidden">
+      <button id="btnAgain" class="btn btn-white" type="button">Sortear de novo</button>
+      <label class="chk"><input type="checkbox" id="chkRemovePrev" checked> remover já sorteados</label>
+    </span>
+    <button id="btnBackEntries" class="btn btn-ghost hidden" type="button">Inscrições</button>
+  </footer>
+</section>
+
+<!-- Conversa de um ganhador -->
+<div id="winnerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="wmName">
+  <div class="modal-card">
+    <header class="wm-head">
+      <span class="ava big" id="wmAva"></span>
+      <div class="wm-id">
+        <div id="wmName" class="wm-name"></div>
+        <div id="wmSub" class="wm-sub"></div>
+      </div>
+      <button type="button" class="modal-close" data-close aria-label="Fechar">×</button>
+    </header>
+    <ul id="wmList" class="conv"></ul>
+    <footer class="wm-foot">
+      <button type="button" class="btn btn-ghost btn-sm" id="wmPrev">◀ Anterior</button>
+      <span id="wmPos" class="wm-pos"></span>
+      <button type="button" class="btn btn-ghost btn-sm" id="wmNext">Próximo ▶</button>
+    </footer>
+  </div>
+</div>
+
+<!-- Feed dos ganhadores -->
+<div id="feedModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Feed dos ganhadores">
+  <div class="modal-card">
+    <header class="wm-head">
+      <h3 class="outline-title small"><span class="t-grad" data-text="FEED DOS GANHADORES">FEED DOS GANHADORES</span></h3>
+      <button type="button" class="modal-close" data-close aria-label="Fechar">×</button>
+    </header>
+    <ul id="feedList" class="conv feed"></ul>
+  </div>
+</div>
+
+<div id="offlineBar" class="offline-bar hidden">Sem conexão com o servidor do sorteio. O programa (janela preta) ainda está aberto? Tentando de novo…</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/confetti.browser.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
